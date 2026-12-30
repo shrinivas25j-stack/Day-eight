@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectSphere - Social Media</title>
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --primary-color: #1877f2;
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-main: #050505;
+            --text-muted: #65676b;
+            --border-color: #ced0d4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--card-bg);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        /* Create Post Box */
+        .create-post {
+            background-color: var(--card-bg);
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .create-post textarea {
+            width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            resize: none;
+            font-size: 16px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .create-post textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #166fe5;
+        }
+
+        /* Feed & Post Cards */
+        .post {
+            background-color: var(--card-bg);
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .post-author {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .post-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .post-content {
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        /* Post Actions */
+        .post-actions {
+            display: flex;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 0;
+            gap: 16px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 4px;
+            flex: 1;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: var(--bg-color);
+        }
+
+        .action-btn.liked {
+            color: var(--primary-color);
+        }
+
+        /* Comments Section */
+        .comments-section {
+            margin-top: 12px;
+        }
+
+        .comment {
+            background-color: var(--bg-color);
+            padding: 8px 12px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .comment strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .comment-form input {
+            flex: 1;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 8px 14px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .comment-form button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 0 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="logo">ConnectSphere</div>
+        <div class="nav-user">
+            <div class="avatar">U</div>
+            <span>User</span>
+        </div>
+    </nav>
+
+    <!-- Main Feed Container -->
+    <div class="container">
+        <!-- Create Post Section -->
+        <div class="create-post">
+            <textarea id="postInput" rows="3" placeholder="What's on your mind?"></textarea>
+            <button class="btn" onclick="createPost()">Post</button>
+        </div>
+
+        <!-- Posts Feed -->
+        <div id="feed"></div>
+    </div>
+
+    <script>
+        // Sample Initial Data
+        let posts = [
+            {
+                id: 1,
+                author: "Aarav Sharma",
+                avatar: "A",
+                time: "2 hours ago",
+                content: "Just built my first social media web app using HTML, CSS, and JavaScript! 🚀",
+                likes: 12,
+                isLiked: false,
+                comments: [
+                    { author: "Priya", text: "Looks super clean! Great job." }
+                ]
+            },
+            {
+                id: 2,
+                author: "Sneha Patel",
+                avatar: "S",
+                time: "5 hours ago",
+                content: "Enjoying a peaceful evening with a cup of chai and a good book. ☕📖",
+                likes: 8,
+                isLiked: false,
+                comments: []
+            }
+        ];
+
+        // Render all posts to the DOM
+        function renderPosts() {
+            const feed = document.getElementById("feed");
+            feed.innerHTML = "";
+
+            posts.forEach(post => {
+                const postElement = document.createElement("div");
+                postElement.className = "post";
+
+                // Generate comments HTML
+                const commentsHTML = post.comments.map(c => `
+                    <div class="comment">
+                        <strong>${c.author}</strong>
+                        <span>${c.text}</span>
+                    </div>
+                `).join("");
+
+                postElement.innerHTML = `
+                    <div class="post-header">
+                        <div class="avatar">${post.avatar}</div>
+                        <div>
+                            <div class="post-author">${post.author}</div>
+                            <div class="post-time">${post.time}</div>
+                        </div>
+                    </div>
+                    <div class="post-content">${post.content}</div>
+                    <div class="post-actions">
+                        <button class="action-btn ${post.isLiked ? 'liked' : ''}" onclick="toggleLike(${post.id})">
+                            👍 Like (${post.likes})
+                        </button>
+                        <button class="action-btn" onclick="focusComment(${post.id})">
+                            💬 Comment (${post.comments.length})
+                        </button>
+                    </div>
+                    <div class="comments-section">
+                        ${commentsHTML}
+                        <div class="comment-form">
+                            <input type="text" id="comment-input-${post.id}" placeholder="Write a comment..." onkeypress="handleCommentKey(event, ${post.id})">
+                            <button onclick="addComment(${post.id})">Send</button>
+                        </div>
+                    </div>
+                `;
+
+                feed.appendChild(postElement);
+            });
+        }
+
+        // Create a new post
+        function createPost() {
+            const input = document.getElementById("postInput");
+            const content = input.value.trim();
+
+            if (!content) return;
+
+            const newPost = {
+                id: Date.now(),
+                author: "User",
+                avatar: "U",
+                time: "Just now",
+                content: content,
+                likes: 0,
+                isLiked: false,
+                comments: []
+            };
+
+            posts.unshift(newPost); // Add to top of feed
+            input.value = "";
+            renderPosts();
+        }
+
+        // Toggle Like status
+        function toggleLike(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.isLiked = !post.isLiked;
+                post.likes += post.isLiked ? 1 : -1;
+                renderPosts();
+            }
+        }
